@@ -1,7 +1,6 @@
 # Loutias Trading Bot
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
-![Exchange](https://img.shields.io/badge/Binance-USD--M%20Futures-F3BA2F?style=flat-square&logo=binance&logoColor=black)
 ![Interface](https://img.shields.io/badge/Telegram-AI%20Controlled-26A5E4?style=flat-square&logo=telegram&logoColor=white)
 ![Source](https://img.shields.io/badge/Source-Private%20Core-181717?style=flat-square)
 
