@@ -1,44 +1,60 @@
 # Loutias Trading Bot
 
-An automated trading bot for Futures Trading, controlled and monitored through Telegram.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Exchange](https://img.shields.io/badge/Binance-USD--M%20Futures-F3BA2F?style=flat-square&logo=binance&logoColor=black)
+![Interface](https://img.shields.io/badge/Telegram-AI%20Controlled-26A5E4?style=flat-square&logo=telegram&logoColor=white)
+![Source](https://img.shields.io/badge/Source-Private%20Core-181717?style=flat-square)
 
-Powered by [louistation.xyz](https://louistation.xyz)
+An automated algorithmic trading system for **Futures Trading**, engineered for strict downside protection and controlled via an AI-powered Telegram interface.
 
-> **This repository only shows the project structure.** The source code is private; the `.py` files here contain no code.
+🌐 **Powered By:** [louistation.xyz](https://louistation.xyz)
 
-## Features
+> **Architecture Showcase Only:** The core strategy and execution logic are proprietary. The `.py` files in this repository expose the modular structure without source code.
 
-- **Market regime detection** to decide whether to favour LONG, SHORT, or stand aside.
-- **Automated scanning** of futures pairs against entry conditions.
-- **Stop-loss and take-profit placed with each trade**, with the stop moved after partial profit is taken.
-- **Risk management:** position size from a maximum loss per trade, per-pair leverage, a daily loss limit, and a pause after a losing streak.
-- **Funding filter** that skips pairs with an excessively unfavourable funding rate.
-- **Alerts and reconciliation:** detects manual closes and liquidations, and warns when the liquidation price could be reached before the stop.
-- **AI assistant on Telegram:** ask for status, positions and PnL, or pause and resume the bot.
+---
 
-## Structure
+## Core Capabilities
 
-```
-Loutias-Trading-Bot/
-├── loutias.py        # entry point and scan loop
-├── core.py           # shared configuration and state
-├── regime.py         # market regime detection
-├── signal_long.py    # LONG signals
-├── signal_short.py   # SHORT signals
-├── orders.py         # order placement
-├── monitor.py        # position monitoring
-├── cancel.py         # leftover order cleanup
-├── risk.py           # position size and leverage
-└── mcp_tools.py      # Telegram AI assistant
-```
+- **Adaptive Regime Filtering:** Evaluates broader market structure (`Strong Bear`, `Bear`, `Neutral`, `Bull`, `Recovery`) before permitting directional setups.
+- **Automated Execution & Scaling:** Scans trading pairs continuously, places hard `SL` and multi-tier `TP` orders upon entry, and trails stop-loss to breakeven after partial profit taking.
+- **Pre-Trade Liquidation Guard:** Fetches live `Maintenance Margin Rate` brackets to block high-leverage entries where the liquidation price sits closer than the stop-loss.
+- **Multi-Tier Circuit Breakers:** Enforces per-pair cooldowns, global losing-streak lockouts, and a dynamic daily drawdown cap.
+- **Funding Rate Filter:** Automatically skips pairs with unfavourable funding costs prior to execution.
+- **Telegram AI Assistant:** Natural-language interface to inspect live positions, check PnL, review risk state, or pause/resume execution on the fly.
 
-## Deployment and security
+---
 
-- Each client runs on a dedicated server with their own risk settings.
-- The bot is deployed and operated for the client, who never has to touch the source code.
-- API keys are stored in a configuration file on the server, never in the source code.
-- API keys should only have read and Futures trading permission, with **withdrawals disabled** and access restricted to the server's IP.
+## System Architecture
 
-## Risk warning
+| Module | Layer | Responsibility |
+| :--- | :--- | :--- |
+| `loutias.py` | Orchestrator | Main event loop, market scanning, and lifecycle management |
+| `core.py` | State & Config | Shared runtime state, parameters, and persistence |
+| `regime.py` | Intelligence | Macro trend classification and directional bias filtering |
+| `signal_long.py` / `signal_short.py` | Strategy | Entry condition evaluation and setup scoring |
+| `risk.py` | Risk Engine | Position sizing, MMR liquidation checks, and circuit breakers |
+| `orders.py` / `cancel.py` | Execution | Order routing, TP/SL placement, and orphaned order cleanup |
+| `monitor.py` | Reconciliation | Real-time position tracking, manual exit, and anomaly detection |
+| `mcp_tools.py` | Control Plane | Telegram bot commands and AI assistant integration |
 
-Leveraged futures trading is very risky and you can lose all of your capital. A stop-loss is not guaranteed to fill at its price in a fast market. The bot promises no profit, and past results do not indicate future results. Nothing here is financial advice.
+---
+
+## Telegram Control & Alerts
+
+- **Execution Alerts:** Instant notifications on entry, partial TP fills, breakeven shifts, and stop-outs.
+- **Risk Rejections:** Transparent logs whenever a trade is blocked by funding filters, MMR checks, or lockout rules.
+- **Interactive Queries:** Ask *"status"*, *"open positions"*, or *"pause trading"* directly in Telegram.
+
+---
+
+## Deployment & Security
+
+- **Isolated Infrastructure:** Each client instance runs on a dedicated server with custom risk parameters.
+- **Zero-Touch Operation:** Fully deployed and maintained for the client without exposing source code.
+- **Strict API Hygiene:** Keys reside strictly in server-side environment configs — never in code — with **withdrawals disabled** and **IP whitelisting** enforced.
+
+---
+
+## Risk Disclaimer
+
+Leveraged futures trading carries a high level of risk and may result in the loss of all invested capital. Stop-loss orders do not guarantee execution at the exact trigger price during extreme volatility. Past performance does not guarantee future results. Nothing in this repository constitutes financial advice.
